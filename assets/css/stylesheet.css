@@ -32,13 +32,13 @@ body {
 
 .anim-typewriter {
   animation:
-    typewriter 0.65s steps(14) 0.3s forwards,
+    typewriter 0.65s steps(13) 0.3s forwards,
     blink 1000ms steps(40) infinite;
 }
 
 @keyframes typewriter {
   from { width: 0ch; }
-  to { width: 14ch; }
+  to { width: 13ch; }
 }
 
 @keyframes blink {
