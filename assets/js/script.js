@@ -1,5 +1,6 @@
 const canvas = document.getElementById('osu-background');
 const context = canvas.getContext('2d');
+const footer = document.querySelector('footer');
 
 const circles = [];
 let width = 0;
@@ -20,6 +21,12 @@ function resize() {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     context.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const footerTop = footer.getBoundingClientRect().top;
+    for (const circle of circles) {
+        circle.x = Math.max(circle.radius + 18, Math.min(width - circle.radius - 18, circle.x));
+        circle.y = Math.max(circle.radius + 18, Math.min(footerTop - circle.radius - 50, circle.y));
+    }
 }
 
 function canPlaceCircle(x, y, radius) {
@@ -39,7 +46,7 @@ function spawnCircle(now) {
     const radius = 30 + Math.random() * 10;
     const margin = radius + 18;
     const maxX = Math.max(margin, width - margin);
-    const maxY = Math.max(margin, height - 120);
+    const maxY = Math.max(margin, footer.getBoundingClientRect().top - radius - 50);
     let x = margin;
     let y = maxY;
     let positioned = false;
